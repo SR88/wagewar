@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkjw7m2v6pqx8"]
+
+[ext_resource type="Script" path="res://scripts/units/warrior.gd" id="1_warrior"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_warrior"]
+radius = 14.0
+
+[node name="Warrior" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 6
+script = ExtResource("1_warrior")
+unit_type = "warrior"
+max_health = 150
+move_speed = 160.0
+attack_damage = 20
+attack_range = 50.0
+attack_cooldown = 0.8
+armor = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_warrior")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.8, 0.2, 0.2, 1)
+scale = Vector2(0.6, 0.6)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -25.0
+offset_top = -35.0
+offset_right = 25.0
+offset_bottom = -27.0
+max_value = 150.0
+value = 150.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="."]
+offset_left = -25.0
+offset_top = 18.0
+offset_right = 25.0
+offset_bottom = 33.0
+text = "Warrior"
+horizontal_alignment = 1

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxn8k4m2v7jy6"]
+
+[ext_resource type="Script" path="res://scripts/effects/arrow.gd" id="1_arrow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arrow"]
+size = Vector2(20, 4)
+
+[node name="Arrow" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_arrow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_arrow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.8, 0.6, 0.2, 1)
+scale = Vector2(0.4, 0.1)

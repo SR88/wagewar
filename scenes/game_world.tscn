@@ -1,0 +1,355 @@
+[gd_scene load_steps=8 format=3 uid="uid://b1qvx8r5m6g2h"]
+
+[ext_resource type="Script" path="res://scripts/systems/game_world.gd" id="1_game_world"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="2_game_hud"]
+[ext_resource type="Script" path="res://scripts/ui/respawn_ui.gd" id="3_respawn_ui"]
+[ext_resource type="Script" path="res://scripts/ui/tech_tree_ui.gd" id="4_tech_tree_ui"]
+[ext_resource type="Script" path="res://scripts/buildings/town_hall.gd" id="5_town_hall"]
+[ext_resource type="Script" path="res://scripts/resources/tree_resource.gd" id="6_tree"]
+[ext_resource type="Script" path="res://scripts/resources/gold_mine.gd" id="7_gold_mine"]
+
+[node name="GameWorld" type="Node2D"]
+script = ExtResource("1_game_world")
+
+[node name="TileMap" type="TileMap" parent="."]
+
+[node name="Team1Spawn" type="Marker2D" parent="."]
+position = Vector2(200, 300)
+
+[node name="Team2Spawn" type="Marker2D" parent="."]
+position = Vector2(1720, 780)
+
+[node name="Buildings" type="Node2D" parent="."]
+
+[node name="Team1TownHall" type="StaticBody2D" parent="Buildings"]
+position = Vector2(150, 300)
+script = ExtResource("5_town_hall")
+team = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Buildings/Team1TownHall"]
+shape = SubResource("RectangleShape2D_team1th")
+
+[node name="Sprite" type="Sprite2D" parent="Buildings/Team1TownHall"]
+
+[node name="Team2TownHall" type="StaticBody2D" parent="Buildings"]
+position = Vector2(1770, 780)
+script = ExtResource("5_town_hall")
+team = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Buildings/Team2TownHall"]
+shape = SubResource("RectangleShape2D_team2th")
+
+[node name="Sprite" type="Sprite2D" parent="Buildings/Team2TownHall"]
+
+[node name="Resources" type="Node2D" parent="."]
+
+[node name="Forest" type="Node2D" parent="Resources"]
+
+[node name="Tree1" type="StaticBody2D" parent="Resources/Forest"]
+position = Vector2(400, 200)
+script = ExtResource("6_tree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/Forest/Tree1"]
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Tree2" type="StaticBody2D" parent="Resources/Forest"]
+position = Vector2(450, 250)
+script = ExtResource("6_tree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/Forest/Tree2"]
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Tree3" type="StaticBody2D" parent="Resources/Forest"]
+position = Vector2(380, 280)
+script = ExtResource("6_tree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/Forest/Tree3"]
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Tree4" type="StaticBody2D" parent="Resources/Forest"]
+position = Vector2(500, 220)
+script = ExtResource("6_tree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/Forest/Tree4"]
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Tree5" type="StaticBody2D" parent="Resources/Forest"]
+position = Vector2(1400, 600)
+script = ExtResource("6_tree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/Forest/Tree5"]
+shape = SubResource("CircleShape2D_tree")
+
+[node name="Tree6" type="StaticBody2D" parent="Resources/Forest"]
+position = Vector2(1450, 650)
+script = ExtResource("6_tree")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/Forest/Tree6"]
+shape = SubResource("CircleShape2D_tree")
+
+[node name="GoldMine1" type="StaticBody2D" parent="Resources"]
+position = Vector2(300, 500)
+script = ExtResource("7_gold_mine")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/GoldMine1"]
+shape = SubResource("CircleShape2D_gold")
+
+[node name="GoldMine2" type="StaticBody2D" parent="Resources"]
+position = Vector2(1600, 400)
+script = ExtResource("7_gold_mine")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/GoldMine2"]
+shape = SubResource("CircleShape2D_gold")
+
+[node name="CenterGoldMine" type="StaticBody2D" parent="Resources"]
+position = Vector2(960, 540)
+script = ExtResource("7_gold_mine")
+total_resources = 5000
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Resources/CenterGoldMine"]
+shape = SubResource("CircleShape2D_gold")
+
+[node name="Units" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+
+[node name="GameHUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_game_hud")
+
+[node name="TopLeft" type="VBoxContainer" parent="GameHUD"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 250.0
+offset_bottom = 150.0
+
+[node name="HealthBar" type="ProgressBar" parent="GameHUD/TopLeft"]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+
+[node name="HealthLabel" type="Label" parent="GameHUD/TopLeft/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="GameHUD/TopLeft"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+max_value = 100.0
+
+[node name="XPLabel" type="Label" parent="GameHUD/TopLeft/XPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="GameHUD/TopLeft"]
+layout_mode = 2
+text = "Level 1"
+
+[node name="SkillPointsLabel" type="Label" parent="GameHUD/TopLeft"]
+visible = false
+layout_mode = 2
+text = "Skill Points: 0"
+
+[node name="TopRight" type="VBoxContainer" parent="GameHUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 120.0
+grow_horizontal = 0
+
+[node name="TeamGoldLabel" type="Label" parent="GameHUD/TopRight"]
+layout_mode = 2
+text = "Team Gold: 100"
+horizontal_alignment = 2
+
+[node name="TeamWoodLabel" type="Label" parent="GameHUD/TopRight"]
+layout_mode = 2
+text = "Team Wood: 100"
+horizontal_alignment = 2
+
+[node name="PersonalGoldLabel" type="Label" parent="GameHUD/TopRight"]
+layout_mode = 2
+text = "Your Gold: 0"
+horizontal_alignment = 2
+
+[node name="PersonalWoodLabel" type="Label" parent="GameHUD/TopRight"]
+layout_mode = 2
+text = "Your Wood: 0"
+horizontal_alignment = 2
+
+[node name="Bottom" type="HBoxContainer" parent="GameHUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -80.0
+offset_right = 200.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="AbilityContainer" type="HBoxContainer" parent="GameHUD/Bottom"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CarriedResourcesLabel" type="Label" parent="GameHUD/Bottom"]
+visible = false
+layout_mode = 2
+text = "Carrying: 0"
+
+[node name="RespawnUI" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("3_respawn_ui")
+
+[node name="Panel" type="Panel" parent="RespawnUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RespawnUI/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="RespawnUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "You have fallen!"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="RespawnUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Respawn available in: 5.0"
+horizontal_alignment = 1
+
+[node name="BuildingsLabel" type="Label" parent="RespawnUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Select a building:"
+
+[node name="BuildingsContainer" type="VBoxContainer" parent="RespawnUI/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="UnitLabel" type="Label" parent="RespawnUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Select unit type:"
+
+[node name="UnitSelection" type="HBoxContainer" parent="RespawnUI/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="RespawnButton" type="Button" parent="RespawnUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+disabled = true
+text = "Respawn"
+
+[node name="TechTreeUI" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("4_tech_tree_ui")
+
+[node name="Panel" type="Panel" parent="TechTreeUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TechTreeUI/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="TechTreeUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Tech Tree"
+horizontal_alignment = 1
+
+[node name="SkillPointsLabel" type="Label" parent="TechTreeUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Skill Points: 0"
+horizontal_alignment = 1
+
+[node name="TreeContainer" type="Control" parent="TechTreeUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescriptionLabel" type="Label" parent="TechTreeUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Select a tech to view details"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="UnlockButton" type="Button" parent="TechTreeUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+disabled = true
+text = "Unlock"
+
+[node name="CloseButton" type="Button" parent="TechTreeUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+text = "Close"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_team1th"]
+size = Vector2(80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_team2th"]
+size = Vector2(80, 80)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tree"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gold"]
+radius = 30.0

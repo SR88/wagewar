@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#2d2d2d"/>
+  <text x="64" y="70" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">WW</text>
+  <path d="M20 90 L40 60 L50 75 L64 45 L78 75 L88 60 L108 90 Z" fill="#cc4444"/>
+</svg>
